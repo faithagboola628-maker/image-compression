@@ -1,7 +1,5 @@
 # Image Compression Lab
 
-A from-scratch, educational JPEG-inspired image compressor in Python. It demonstrates the mathematics behind lossy image compression rather than calling a JPEG encoder.
-
 ## Features
 
 - RGB ↔ YCbCr color conversion
@@ -16,11 +14,12 @@ A from-scratch, educational JPEG-inspired image compressor in Python. It demonst
 - CLI for compressing, decompressing, inspecting, and comparing images
 - Unit tests and an experiment runner
 
-> This is an educational codec, not a standards-compliant JPEG implementation. It uses 4:4:4 chroma (no chroma subsampling) and zlib after run-length encoding. The output `.icl` format is specific to this project.
+> It uses 4:4:4 chroma (no chroma subsampling) and zlib after run-length encoding. The output `.icl` format is specific to this project.
 
+## Prerequisites
+- Python 3.10+
 ## Install
 
-Python 3.10+ is recommended.
 
 ```bash
 python -m venv .venv
@@ -105,10 +104,3 @@ PYTHONPATH=src python examples/run_experiments.py photo.png
 ```
 
 The experiment runner compresses one image at several quality settings and prints file size, compression ratio, PSNR, and SSIM-style score.
-
-## Important limitations
-
-- The codec is intentionally JPEG-inspired, not JPEG-compatible.
-- It does not implement JPEG's exact Huffman tables, marker segments, or chroma subsampling.
-- Its SSIM-style score is a global approximation, not the full local-window SSIM algorithm.
-- For very small images or unusual image content, the custom container can be larger than the source.
