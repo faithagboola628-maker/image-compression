@@ -14,7 +14,6 @@ def psnr(original, reconstructed) -> float:
     return float(10.0 * np.log10((255.0 ** 2) / error))
 
 def ssim_global(original, reconstructed) -> float:
-    """Global SSIM-style score; useful for experiments, not a full SSIM implementation."""
     x, y = np.asarray(original, dtype=np.float64), np.asarray(reconstructed, dtype=np.float64)
     if x.shape != y.shape:
         raise ValueError("Images must have identical shapes")
